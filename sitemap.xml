@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://eganbauersfeld.github.io/striketoo/</loc><priority>1.0</priority></url>
-  <url><loc>https://eganbauersfeld.github.io/striketoo/print.html</loc><priority>0.9</priority></url>
-  <url><loc>https://eganbauersfeld.github.io/striketoo/client.html</loc><priority>0.6</priority></url>
-  <url><loc>https://eganbauersfeld.github.io/striketoo/prototypes.html</loc><priority>0.6</priority></url>
-  <url><loc>https://eganbauersfeld.github.io/striketoo/team.html</loc><priority>0.4</priority></url>
+  <url><loc>https://eganbauersfeld.com/striketoo/</loc><priority>1.0</priority></url>
+  <url><loc>https://eganbauersfeld.com/striketoo/print.html</loc><priority>0.9</priority></url>
+  <url><loc>https://eganbauersfeld.com/striketoo/client.html</loc><priority>0.6</priority></url>
+  <url><loc>https://eganbauersfeld.com/striketoo/prototypes.html</loc><priority>0.6</priority></url>
+  <url><loc>https://eganbauersfeld.com/striketoo/team.html</loc><priority>0.4</priority></url>
 </urlset>

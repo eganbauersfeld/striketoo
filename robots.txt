@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eganbauersfeld.github.io/striketoo/sitemap.xml
+Sitemap: https://eganbauersfeld.com/striketoo/sitemap.xml
