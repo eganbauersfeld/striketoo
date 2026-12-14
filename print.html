@@ -3,23 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Print Guide | BEARGE</title>
-    <meta name="description" content="Step-by-step instructions for printing and assembling the StrikeToo adaptive racket attachment.">
+    <title>StrikeToo Build Guide | Print, Line and Fit the Adaptive Racket Brace</title>
+    <meta name="description" content="Step-by-step guide to 3D print, line, strap and fit the free StrikeToo adaptive racket brace: shopping list, slicer settings, neoprene liner, fitting checks and troubleshooting.">
+    <link rel="canonical" href="https://eganbauersfeld.github.io/striketoo/print.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StrikeToo">
+    <meta property="og:title" content="StrikeToo Build Guide | Print, Line and Fit the Adaptive Racket Brace">
+    <meta property="og:description" content="Step-by-step guide to 3D print, line, strap and fit the free StrikeToo adaptive racket brace: shopping list, slicer settings, neoprene liner, fitting checks and troubleshooting.">
+    <meta property="og:url" content="https://eganbauersfeld.github.io/striketoo/print.html">
+    <meta property="og:image" content="https://eganbauersfeld.github.io/striketoo/assets/images/StrikeToo.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/product.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to build the StrikeToo adaptive racket brace",
+      "description": "Print, line, strap and fit a 3D-printed forearm brace that holds a racket for students who can't grip.",
+      "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "5"},
+      "supply": [{"@type": "HowToSupply", "name": "PLA filament"}, {"@type": "HowToSupply", "name": "1 inch industrial hook-and-loop (Velcro)"}, {"@type": "HowToSupply", "name": "3 mm adhesive-backed closed-cell neoprene"}],
+      "tool": [{"@type": "HowToTool", "name": "FDM 3D printer"}, {"@type": "HowToTool", "name": "Scissors or utility knife"}],
+      "step": [
+        {"@type": "HowToStep", "name": "Download and lay the part flat in your slicer"},
+        {"@type": "HowToStep", "name": "Print in PLA with 3 walls and a brim"},
+        {"@type": "HowToStep", "name": "Clean up and check the mesh flexes"},
+        {"@type": "HowToStep", "name": "Add the neoprene liner squares"},
+        {"@type": "HowToStep", "name": "Cut and thread the Velcro straps"},
+        {"@type": "HowToStep", "name": "Fit the brace and run the fit checks"},
+        {"@type": "HowToStep", "name": "Strap in the racket and play"}
+      ]
+    }
+    </script>
 </head>
 <body>
     <!-- Navigation -->
     <nav class="nav">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">BEARGE</a>
+            <a href="index.html" class="nav-logo">StrikeToo</a>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html">StrikeToo</a></li>
+                <li><a href="print.html" class="active">Build Guide</a></li>
                 <li><a href="client.html">Client & Problem</a></li>
                 <li><a href="prototypes.html">Prototypes</a></li>
-                <li><a href="print.html" class="active">Print Guide</a></li>
                 <li><a href="team.html">Team</a></li>
             </ul>
             <div class="nav-toggle">
@@ -30,280 +59,256 @@
         </div>
     </nav>
 
-    <!-- Page Hero -->
-    <section class="page-hero" style="min-height: 45vh;">
-        <div class="hero-background" style="background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));"></div>
-        <div class="hero-content">
-            <span class="hero-badge">Open Source Hardware</span>
-            <h1>PRINT IT YOURSELF</h1>
-            <p class="hero-subtitle" style="max-width: 650px; margin: 1rem auto 0;">Everything you need to fabricate and assemble the StrikeToo attachment at your school — no engineering background required.</p>
-        </div>
-    </section>
-
-    <!-- STL Preview + Download -->
-    <section style="padding: 5rem 0;">
-        <div class="container">
-            <div class="two-col" style="gap: 5rem; align-items: center;">
-                <div class="two-col-image fade-in-left">
-                    <img src="assets/images/StrikeToo.png" alt="StrikeToo STL render — latest version" style="width:100%; height:auto; display:block; border-radius:12px; background: rgba(45,90,69,0.2);">
-                </div>
-                <div class="two-col-content fade-in-right">
-                    <h3>LATEST VERSION</h3>
-                    <p>The STL file below is the most current version of the StrikeToo PLA arm plate. It is designed to print with minimal supports using the orientation described in Step 2.</p>
-                    <p>Total print cost is approximately <strong style="color:var(--white);">$3.15</strong> in PLA filament. Assembly takes under <strong style="color:var(--white);">5 minutes</strong> after the print completes.</p>
-                    <a href="assets/images/StrikeTooClosed.STL" download class="btn btn-primary" style="margin-top: 0.5rem; display:inline-block;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:8px;">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        Download STL
-                    </a>
-                </div>
+    <section class="product-hero">
+        <div class="container text-center">
+            <span class="tag-free">BUILD GUIDE</span>
+            <h1>Make a StrikeToo</h1>
+            <p class="lede" style="margin:0 auto;">Everything you need to print, line, strap and fit the brace at your school. No engineering background needed.</p>
+            <div class="btn-row" style="justify-content:center;">
+                <a href="assets/stl/StrikeToo-main-body.stl" download class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Main body STL</a>
+                <a href="assets/stl/StrikeToo-grip-attachment-v2.stl" download class="btn btn-outline"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Grip attachment STL</a>
+                <button class="btn btn-outline" onclick="window.print()">Print this guide</button>
+            </div>
+            <nav class="guide-toc no-print" aria-label="Guide sections">
+                <a href="#materials">Shopping list</a><a href="#step-1">Print</a><a href="#step-6">Liner</a><a href="#step-7">Straps</a><a href="#step-8">Fit checks</a><a href="#grip">Grip attachment</a><a href="#troubleshooting">Troubleshooting</a>
+            </nav>
+            <div class="stat-row" style="text-align:left;">
+                <div class="stat"><div class="num">~$5</div><div class="lbl">materials per brace</div></div>
+                <div class="stat"><div class="num">1.5 to 4 h</div><div class="lbl">print time (estimate)</div></div>
+                <div class="stat"><div class="num">~20 min</div><div class="lbl">liner, straps and fitting (estimate)</div></div>
+                <div class="stat"><div class="num">200 × 160 mm</div><div class="lbl">smallest print bed</div></div>
             </div>
         </div>
     </section>
 
-    <!-- What You Need -->
-    <section style="padding: 5rem 0; background: rgba(45, 90, 69, 0.1);">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2>WHAT YOU NEED</h2>
+    <section class="section" id="materials">
+        <div class="container" style="max-width:900px;">
+            <div class="section-header">
+                <h2>SHOPPING LIST</h2>
                 <div class="section-divider"></div>
             </div>
-            <div class="materials-grid stagger-children">
-                <div class="material-card">
-                    <div class="material-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                            <line x1="8" y1="21" x2="16" y2="21"></line>
-                            <line x1="12" y1="17" x2="12" y2="21"></line>
-                        </svg>
-                    </div>
-                    <h4>FDM 3D Printer</h4>
-                    <p>Any standard FDM printer (e.g., Bambu Lab, Prusa, Ender). Build volume of at least 150 × 80 × 60 mm required.</p>
-                    <span class="material-tag">Required</span>
-                </div>
-                <div class="material-card">
-                    <div class="material-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <path d="M12 8v4l3 3"></path>
-                        </svg>
-                    </div>
-                    <h4>PLA Filament</h4>
-                    <p>Standard 1.75 mm PLA. Any brand works. Approximately 40–50 g per unit. No special properties needed.</p>
-                    <span class="material-tag">Required</span>
-                </div>
-                <div class="material-card">
-                    <div class="material-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
-                        </svg>
-                    </div>
-                    <h4>Industrial Velcro</h4>
-                    <p>Heavy-duty hook-and-loop strip, at least 1 inch wide. Available at any hardware store. Needed for both arm strap and racket attachment.</p>
-                    <span class="material-tag">Required</span>
-                </div>
-                <div class="material-card">
-                    <div class="material-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41M22 12h-2M4 12H2M19.07 19.07l-1.41-1.41M6.34 6.34 4.93 4.93M12 22v-2M12 4V2"></path>
-                        </svg>
-                    </div>
-                    <h4>Slicer Software</h4>
-                    <p>Bambu Studio, PrusaSlicer, or Ultimaker Cura. Free to download. Used to prepare the STL for printing.</p>
-                    <span class="material-tag">Required</span>
-                </div>
-                <div class="material-card">
-                    <div class="material-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <h4>Scissors or Knife</h4>
-                    <p>For trimming Velcro strips to length and cutting neoprene padding to fit the shell interior.</p>
-                    <span class="material-tag">Required</span>
-                </div>
+            <div class="bom-wrap">
+            <table class="bom">
+                <tr><th>Item</th><th>What to get</th><th>Per brace</th></tr>
+                <tr><td>PLA filament</td><td>Standard 1.75 mm PLA, any brand or color</td><td>About 80 to 95 g, ~$1.60</td></tr>
+                <tr><td>Industrial Velcro</td><td>Heavy-duty hook-and-loop, 1 inch wide (sew-on or the strap kind, not sticky-back)</td><td>About 1 m, under $2</td></tr>
+                <tr><td>Neoprene</td><td>3 mm (1/8 inch) closed-cell neoprene sheet with adhesive back</td><td>A sheet about 15 × 20 cm (makes ~20 squares)</td></tr>
+                <tr><td>Rubbing alcohol</td><td>To clean the plastic before sticking the neoprene</td><td>A few drops</td></tr>
+                <tr><td>Tools</td><td>Scissors, hobby or utility knife, ruler, marker</td><td>Reusable</td></tr>
+                <tr><td>3D printer + slicer</td><td>Any FDM printer with a 200 × 160 mm bed or bigger. Bambu Studio, PrusaSlicer or Cura</td><td>School makerspace or library</td></tr>
+            </table>
             </div>
+            <div class="callout "><p>Items marked <span class='tbc'>NOT YET TESTED</span> are our best estimate. If you build one, we'd love to hear what worked.</p></div>
         </div>
     </section>
 
-    <!-- Step by Step -->
-    <section style="padding: 5rem 0;">
+    <section class="section alt">
         <div class="container">
-            <div class="section-header fade-in">
-                <h2>STEP-BY-STEP GUIDE</h2>
+            <div class="section-header">
+                <h2>STEP BY STEP</h2>
                 <div class="section-divider"></div>
-                <p style="margin-top: 1.5rem;">From download to play in under an hour.</p>
             </div>
-
             <div class="steps-container">
-
-                <!-- Step 1 -->
-                <div class="step-card fade-in">
+                <div class="step-card" id="step-1">
                     <div class="step-number">01</div>
                     <div class="step-content">
-                        <h3>Download & Open the STL</h3>
-                        <p>Click the <strong style="color:var(--white);">Download STL</strong> button at the top of this page to get the latest file. Open your slicer software and import the STL by dragging it into the window or using File → Open.</p>
-                        <div class="step-tip">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                            The file is provided as a single-body STL. No assembly of parts is needed — it prints in one piece.
-                        </div>
+                        <h3>Download the file</h3>
+                        <p>Download the <a href="assets/stl/StrikeToo-main-body.stl" download>main body STL</a> (and the <a href="#grip">grip attachment</a> if the student can open their hand). Open your slicer: Bambu Studio, PrusaSlicer or Cura, all free.</p>
                     </div>
                 </div>
-
-                <!-- Step 2 -->
-                <div class="step-card fade-in">
+                <div class="step-card" id="step-2">
                     <div class="step-number">02</div>
                     <div class="step-content">
-                        <h3>Set Print Orientation</h3>
-                        <p>Orientation is the most critical setting. Place the arm plate <strong style="color:var(--white);">flat side down</strong> on the print bed — the open channel should face upward. This orientation keeps the Velcro slots clean and eliminates the need for internal supports.</p>
-                        <div class="print-settings-grid">
-                            <div class="print-setting">
-                                <span class="setting-label">Orientation</span>
-                                <span class="setting-value">Flat side down</span>
-                            </div>
-                            <div class="print-setting">
-                                <span class="setting-label">Supports</span>
-                                <span class="setting-value">None needed</span>
-                            </div>
-                        </div>
+                        <h3>Lay it flat</h3>
+                        <p>The file opens <strong>standing on its edge</strong> in most slicers. Lay it flat so the smooth mesh side is on the bed and the racket channel and strap loops point up.</p>
+                        <ul>
+                            <li>Bambu Studio and PrusaSlicer: use <strong>Lay on face</strong> (shortcut F) and click the flat mesh side.</li>
+                            <li>Cura: rotate 90 degrees, then use <strong>Lay flat</strong>.</li>
+                        </ul>
+                        <p>Once flat it's about 190 × 151 mm on the bed and 12 mm tall, so you need a bed of at least 200 × 160 mm. Most school printers are bigger than that.</p>
                     </div>
                 </div>
-
-                <!-- Step 3 -->
-                <div class="step-card fade-in">
+                <div class="step-card" id="step-3">
                     <div class="step-number">03</div>
                     <div class="step-content">
-                        <h3>Configure Slicer Settings</h3>
-                        <p>Use the settings below for the best balance of strength, flexibility, and print speed. These have been tested and validated for PLA on a standard FDM printer.</p>
+                        <h3>Use these settings</h3>
                         <div class="print-settings-grid">
-                            <div class="print-setting">
-                                <span class="setting-label">Material</span>
-                                <span class="setting-value">PLA</span>
-                            </div>
-                            <div class="print-setting">
-                                <span class="setting-label">Layer Height</span>
-                                <span class="setting-value">0.2 mm</span>
-                            </div>
-                            <div class="print-setting">
-                                <span class="setting-label">Infill</span>
-                                <span class="setting-value">20–25%</span>
-                            </div>
-                            <div class="print-setting">
-                                <span class="setting-label">Wall Count</span>
-                                <span class="setting-value">3 perimeters</span>
-                            </div>
-                            <div class="print-setting">
-                                <span class="setting-label">Print Speed</span>
-                                <span class="setting-value">50–60 mm/s</span>
-                            </div>
-                            <div class="print-setting">
-                                <span class="setting-label">Bed Adhesion</span>
-                                <span class="setting-value">Brim (5 mm)</span>
-                            </div>
+                            <div class="print-setting"><div class="setting-label">Material</div><div class="setting-value">PLA</div></div>
+                            <div class="print-setting"><div class="setting-label">Layer height</div><div class="setting-value">0.2 mm</div></div>
+                            <div class="print-setting"><div class="setting-label">Walls</div><div class="setting-value">3</div></div>
+                            <div class="print-setting"><div class="setting-label">Infill</div><div class="setting-value">20 to 25%</div></div>
+                            <div class="print-setting"><div class="setting-label">Supports</div><div class="setting-value">None when flat <span class="tbc">NOT YET TESTED</span></div></div>
+                            <div class="print-setting"><div class="setting-label">Bed adhesion</div><div class="setting-value">5 mm brim</div></div>
                         </div>
+                        <div class="callout warn"><p><strong>If your slicer adds supports inside the strap loops,</strong> leave them on and clear them out in step 5. Early versions needed supports there and took a long time to clean.</p></div>
                     </div>
                 </div>
-
-                <!-- Step 4 -->
-                <div class="step-card fade-in">
+                <div class="step-card" id="step-4">
                     <div class="step-number">04</div>
                     <div class="step-content">
-                        <h3>Print</h3>
-                        <p>Slice the model and send it to your printer. Estimated print time is <strong style="color:var(--white);">45–70 minutes</strong> depending on your printer and speed settings.</p>
-                        <div class="step-tip">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                            Let the bed cool fully before removing the part. Removing too early can warp the flat base.
-                        </div>
+                        <h3>Print it</h3>
+                        <p>Slice and print. Check the time and filament weight your slicer shows. Our estimate from the file is <strong>about 80 to 95 g</strong> of PLA and <strong>1.5 to 4 hours</strong> depending on the printer. <span class="tbc">NOT YET TESTED</span></p>
+                        <p>Let the bed cool fully before you pop the part off, or the thin mesh can warp.</p>
                     </div>
                 </div>
-
-                <!-- Step 5 -->
-                <div class="step-card fade-in">
+                <div class="step-card" id="step-5">
                     <div class="step-number">05</div>
                     <div class="step-content">
-                        <h3>Remove Brim & Clean Up</h3>
-                        <p>Peel away the brim from the base of the print. If printed in the correct orientation, <strong style="color:var(--white);">no supports should need removal</strong>. Run your finger along the Velcro channels — they should be smooth and clear.</p>
-                        <div class="step-tip">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                            If you see any stringy artifacts inside the channel, a quick pass with a toothpick or small flat-head screwdriver will clear them out.
-                        </div>
+                        <h3>Clean up and flex test</h3>
+                        <ul>
+                            <li>Peel off the brim.</li>
+                            <li>Clear any strings or supports from the strap loops and racket channel with a toothpick or small screwdriver.</li>
+                            <li>Gently curl the brace into a C shape. The mesh slits should open and let it bend. If a section won't bend, a slit is fused: run a hobby knife through it.</li>
+                        </ul>
                     </div>
                 </div>
-
-                <!-- Step 6 -->
-                <div class="step-card fade-in">
+                <div class="step-card" id="step-6">
                     <div class="step-number">06</div>
                     <div class="step-content">
-                        <h3>Thread & Attach Velcro</h3>
-                        <p>Cut two strips of industrial Velcro to length — one for the arm strap and one for securing the racket handle into the box-and-slot channel. Thread the strap through the printed loops and press the hook side firmly against the loop side to test the hold.</p>
-                        <div class="step-tip">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                            Use industrial-grade (not craft-grade) Velcro. The higher holding force is important for stability during active striking motions.
-                        </div>
+                        <h3>Add the neoprene liner</h3>
+                        <p>PLA is slippery on skin, so the brace needs a grippy layer on the arm side. <span class="tbc">NOT YET TESTED</span></p>
+                        <ul>
+                            <li>Cut <strong>1 inch (2.5 cm) squares</strong> of 3 mm (1/8 inch) adhesive-backed, closed-cell neoprene. Round the corners with scissors so they don't peel. You'll need about 15 to 20.</li>
+                            <li>Wipe the arm side (the side that was on the bed) with rubbing alcohol and let it dry.</li>
+                            <li>Stick the squares on in a <strong>grid with small gaps</strong> (about 5 mm) between them. The gaps let the mesh still curl around the arm and let air through.</li>
+                            <li>Keep the squares away from the strap slots on both edges.</li>
+                            <li>Press each square firmly for a few seconds. Let the adhesive set as long as its package says before use.</li>
+                        </ul>
+<svg class="liner-diagram" viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the arm side of the brace with a grid of 1 inch neoprene squares with small gaps, kept clear of the strap slots along the edges">
+  <rect x="0" y="0" width="560" height="340" rx="14" fill="#f5f2eb"/>
+  <text x="280" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#1a3a2a">Arm side of the brace (the side that was on the print bed)</text>
+  <path d="M110 55 H450 Q462 55 462 67 L470 285 Q470 300 455 300 H105 Q90 300 90 285 L98 67 Q98 55 110 55 Z" fill="#cfe3d6" stroke="#2d5a45" stroke-width="2"/>
+  <g stroke="#9cc0aa" stroke-width="2">
+    <line x1="120" y1="65" x2="120" y2="290"/><line x1="145" y1="65" x2="145" y2="290"/><line x1="170" y1="65" x2="170" y2="290"/><line x1="195" y1="65" x2="195" y2="290"/>
+    <line x1="365" y1="65" x2="365" y2="290"/><line x1="390" y1="65" x2="390" y2="290"/><line x1="415" y1="65" x2="415" y2="290"/><line x1="440" y1="65" x2="440" y2="290"/>
+  </g>
+  <g fill="#2d5a45">
+    <rect x="96" y="90" width="12" height="34" rx="3"/><rect x="96" y="160" width="12" height="34" rx="3"/><rect x="96" y="230" width="12" height="34" rx="3"/>
+    <rect x="452" y="90" width="12" height="34" rx="3"/><rect x="452" y="160" width="12" height="34" rx="3"/><rect x="452" y="230" width="12" height="34" rx="3"/>
+  </g>
+  <g fill="#1f1f1f" opacity="0.85">
+    <rect x="128" y="72" width="44" height="44" rx="9"/>
+    <rect x="182" y="72" width="44" height="44" rx="9"/>
+    <rect x="236" y="72" width="44" height="44" rx="9"/>
+    <rect x="290" y="72" width="44" height="44" rx="9"/>
+    <rect x="344" y="72" width="44" height="44" rx="9"/>
+    <rect x="398" y="72" width="44" height="44" rx="9"/>
+    <rect x="128" y="128" width="44" height="44" rx="9"/>
+    <rect x="182" y="128" width="44" height="44" rx="9"/>
+    <rect x="236" y="128" width="44" height="44" rx="9"/>
+    <rect x="290" y="128" width="44" height="44" rx="9"/>
+    <rect x="344" y="128" width="44" height="44" rx="9"/>
+    <rect x="398" y="128" width="44" height="44" rx="9"/>
+    <rect x="128" y="184" width="44" height="44" rx="9"/>
+    <rect x="182" y="184" width="44" height="44" rx="9"/>
+    <rect x="236" y="184" width="44" height="44" rx="9"/>
+    <rect x="290" y="184" width="44" height="44" rx="9"/>
+    <rect x="344" y="184" width="44" height="44" rx="9"/>
+    <rect x="398" y="184" width="44" height="44" rx="9"/>
+    <rect x="128" y="240" width="44" height="44" rx="9"/>
+    <rect x="182" y="240" width="44" height="44" rx="9"/>
+    <rect x="236" y="240" width="44" height="44" rx="9"/>
+    <rect x="290" y="240" width="44" height="44" rx="9"/>
+    <rect x="344" y="240" width="44" height="44" rx="9"/>
+    <rect x="398" y="240" width="44" height="44" rx="9"/>
+  </g>
+  <text x="280" y="322" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#1a3a2a">Black = 1 inch neoprene squares with small gaps between them</text>
+  <text x="40" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#2d5a45" transform="rotate(-90 40 180)">strap slots: keep clear</text>
+  <text x="520" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#2d5a45" transform="rotate(90 520 180)">strap slots: keep clear</text>
+  <path d="M500 70 V130" stroke="#1a3a2a" stroke-width="2" marker-end="url(#a)"/><text x="500" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#1a3a2a">elbow</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a3a2a"/></marker></defs>
+</svg>
+                        <div class="callout check"><p><strong>Other liner shapes work too.</strong> If the brace still slides, try one full sheet cut around the strap slots, or long strips running the same way as the forearm. Tell us which one works best for your students.</p></div>
                     </div>
                 </div>
-
-                <!-- Step 8 -->
-                <div class="step-card fade-in">
+                <div class="step-card" id="step-7">
                     <div class="step-number">07</div>
                     <div class="step-content">
-                        <h3>Insert Racket & Play</h3>
-                        <p>Slide the racket handle into the box-and-slot channel from the open end. Cinch the Velcro strap snugly around the handle. Strap the plate to the student's forearm and adjust until comfortable. The racket should feel like a stable extension of the arm — no grip required.</p>
-                        <div class="step-tip success">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            Done! Total assembly time from completed print to play-ready is under 5 minutes.
-                        </div>
+                        <h3>Cut and thread the Velcro</h3>
+                        <ul>
+                            <li><strong>Arm straps:</strong> one strap for each pair of edge slots. Measure around the student's forearm at that spot and add about 8 cm (3 inches) for overlap. <span class="tbc">NOT YET TESTED</span></li>
+                            <li><strong>Racket straps:</strong> short straps through the loops in the center channel, long enough to wrap the racket handle with overlap.</li>
+                            <li>Thread each strap through its slot and test that hook and loop hold firmly.</li>
+                        </ul>
+                        <div class="callout "><p>Use <strong>industrial-grade</strong> Velcro, not craft-grade. The stronger hold keeps the racket steady when the student swings hard.</p></div>
                     </div>
                 </div>
-
+                <div class="step-card" id="step-8">
+                    <div class="step-number">08</div>
+                    <div class="step-content">
+                        <h3>Fit the brace</h3>
+                        <p>Wrap the brace around the forearm with the liner against the skin and the racket channel facing out. The end of the brace should stop <strong>before the wrist crease</strong> so the wrist can still bend. Close the arm straps snug but not tight.</p>
+                        <div class="callout check"><p><strong>Fit checks before every session</strong></p>
+                        <ul class="checklist">
+                            <li><strong>Two fingers</strong> slide under each strap.</li>
+                            <li>The <strong>wrist bends freely</strong> and isn't pushed back or pinched.</li>
+                            <li>Nothing presses into the <strong>elbow</strong> when the arm bends.</li>
+                            <li>The brace <strong>doesn't twist</strong> when you gently turn it.</li>
+                            <li>After 10 minutes, <strong>check the skin</strong>. Light marks that fade are fine. Red spots that stay mean loosen it or add more liner.</li>
+                        </ul></div>
+                    </div>
+                </div>
+                <div class="step-card" id="step-9">
+                    <div class="step-number">09</div>
+                    <div class="step-content">
+                        <h3>Strap in the racket and play</h3>
+                        <p>Lay the racket handle in the center channel with the head past the hand. Cinch the racket straps around the handle. Give the head a light twist: it should not rotate. The racket should feel like part of the arm.</p>
+                        <p>Start with short rallies and check the skin again after the first session.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Questions CTA -->
-    <!-- Grip Attachment Section -->
-    <section style="padding: 5rem 0;">
+    <section class="section" id="grip">
         <div class="container">
-            <div class="section-header fade-in">
-                <h2>OPTIONAL: GRIP ATTACHMENT V2</h2>
-                <div class="section-divider"></div>
-                <p style="margin-top: 1.5rem;">For students who have some hand function, the grip attachment interfaces directly with the arm plate to provide additional control and feel.</p>
-            </div>
-            <div class="two-col fade-in" style="gap: 5rem; align-items: center;">
+            <div class="two-col" style="gap:3rem; align-items:center;">
                 <div class="two-col-image">
-                    <img src="assets/images/grip-attachment-v2.png" alt="Grip Attachment V2" style="width:100%; height:auto; display:block; border-radius:12px; background: rgba(45,90,69,0.2);">
+                    <img src="assets/images/render-grip-attachment.png" alt="3D render of the grip attachment V2: an oval ring with finger scallops" style="width:100%; background:#fff; border-radius:16px; padding:1rem;">
                 </div>
                 <div class="two-col-content">
-                    <h3>ABOUT THIS ATTACHMENT</h3>
-                    <p>The Grip Attachment V2 is a separate, optional add-on that pairs with the StrikeToo arm plate. It is designed for students who can open their hand but cannot actively grip — the attachment holds the racket handle against the palm without requiring the student to squeeze.</p>
-                    <p>It prints with the same settings as the arm plate and connects via the same Velcro interface, so no additional hardware is needed.</p>
-                    <a href="assets/images/GripAttachmentV2.STL" download class="btn btn-primary" style="margin-top: 0.5rem; display:inline-block;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline; vertical-align:middle; margin-right:8px;">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        Download Grip Attachment STL
-                    </a>
+                    <span class="pill optional">Optional</span>
+                    <h2 style="margin-top:0.5rem;">GRIP ATTACHMENT V2</h2>
+                    <p>For students who can open their hand but can't squeeze. The ring holds the racket handle against the palm so the hand can rest on it without gripping.</p>
+                    <ul class="who-list">
+                        <li>Print with the same settings as the main body. Lay it flat on the bed.</li>
+                        <li>Clean the finger scallops so there are no sharp edges.</li>
+                        <li>It connects to the brace with the same Velcro straps. <span class="tbc">NOT YET TESTED</span></li>
+                    </ul>
+                    <div class="btn-row">
+                        <a href="assets/stl/StrikeToo-grip-attachment-v2.stl" download class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Download grip attachment STL</a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Questions CTA -->
-    <section style="padding: 4rem 0; background: rgba(45, 90, 69, 0.15);">
-        <div class="container">
-            <div class="print-cta fade-in">
-                <h3>Questions or Issues?</h3>
-                <p>If you run into any problems with the print or assembly, reach out to Team BEARGE directly. We're happy to troubleshoot, send a pre-printed unit, or schedule a time to demonstrate assembly in person.</p>
-                <a href="mailto:teambearge@gmail.com" class="btn btn-primary">Contact the Team</a>
+    <section class="section alt" id="troubleshooting">
+        <div class="container" style="max-width:900px;">
+            <div class="section-header">
+                <h2>TROUBLESHOOTING</h2>
+                <div class="section-divider"></div>
             </div>
+            <div class="bom-wrap">
+            <table class="bom">
+                <tr><th>Problem</th><th>Try this</th></tr>
+                <tr><td>Brace twists around the arm</td><td>Tighten the arm straps one notch, or fill gaps in the neoprene grid.</td></tr>
+                <tr><td>Brace slides up and down the arm</td><td>Try a full neoprene sheet instead of squares.</td></tr>
+                <tr><td>Red marks that don't fade</td><td>Loosen the straps, add liner where it presses, and shorten the session.</td></tr>
+                <tr><td>Pinching at the wrist or elbow</td><td>Slide the brace so it ends before the wrist crease and below the elbow bend.</td></tr>
+                <tr><td>Racket rotates in the channel</td><td>Use industrial Velcro and wrap the racket straps tighter.</td></tr>
+                <tr><td>Mesh won't bend</td><td>A slit fused while printing. Run a hobby knife through it.</td></tr>
+                <tr><td>Part warped or bent after a hot car ride</td><td>PLA softens in heat. Don't leave it in a parked car in summer. Reprint if needed.</td></tr>
+            </table>
+            </div>
+            <div class="callout warn"><p><strong>A note on safety:</strong> StrikeToo is a classroom aid, not a medical device. Supervise use, check the fit every session, and check with the student's PT or OT if you're unsure it suits them.</p></div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container text-center">
+            <h2>Questions or built one?</h2>
+            <p>Email <a href="mailto:teambearge@gmail.com">teambearge@gmail.com</a>. We'd love to see photos and hear what you changed.</p>
         </div>
     </section>
 
