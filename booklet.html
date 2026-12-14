@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StrikeToo Digital Build Guide | Print, Line, Strap and Fit</title>
+<meta name="description" content="An interactive, flip-through build guide for building the free StrikeToo adaptive racket brace: what to buy, how to print it, the neoprene liner, straps, fit checks and troubleshooting. Printable as a PDF.">
+<link rel="canonical" href="https://eganbauersfeld.github.io/striketoo/booklet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrikeToo">
+<meta property="og:title" content="StrikeToo Digital Build Guide">
+<meta property="og:description" content="Flip through how to build the free StrikeToo adaptive racket brace, one step per page.">
+<meta property="og:url" content="https://eganbauersfeld.github.io/striketoo/booklet.html">
+<meta property="og:image" content="https://eganbauersfeld.github.io/striketoo/assets/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#1a3a2a;--mid:#2d5a45;--green:#4a9d6e;--mint:#cfe3d6;--paper:#f5f2eb;--ink:#17261e;--soft:#4d5f55;--warn:#d9a441;--line:#d9d3c4}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--deep);color:var(--ink);font:16px/1.55 Inter,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+a{color:var(--mid)}
+.bar{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;color:var(--paper);background:var(--deep)}
+.bar .home{color:var(--paper);text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.bar .sp{flex:1}
+.arrow{width:52px;height:52px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.arrow:disabled{opacity:.3;cursor:default}
+.arrow:focus-visible,.pdf:focus-visible,.dots button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.count{font-weight:600;font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center}
+.pdf{background:transparent;border:1.5px solid var(--paper);color:var(--paper);border-radius:999px;padding:.5rem .9rem;font:600 .85rem Inter,sans-serif;cursor:pointer}
+.dots{display:flex;gap:6px;justify-content:center;padding:.5rem 0 .8rem;flex-wrap:wrap}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(245,242,235,.35);cursor:pointer;padding:0}
+.dots button.on{background:var(--paper);width:22px;border-radius:5px}
+.book{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.book::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:center;padding:0 1rem;display:flex;justify-content:center}
+.sheet{background:var(--paper);border-radius:18px;width:100%;max-width:860px;height:100%;overflow-y:auto;padding:1.6rem 1.6rem 2rem;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.kicker{font-size:.8rem;font-weight:700;color:var(--green)}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;color:var(--deep);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.1;color:var(--deep);margin:.15rem 0 .6rem;letter-spacing:-.02em}
+p{margin:.5rem 0;color:var(--soft)}
+strong{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.2rem;align-items:center;margin-top:.8rem}
+.art{background:#fff;border-radius:14px;padding:1rem;display:flex;justify-content:center;align-items:center}
+.art svg,.art img{width:100%;height:auto;max-height:300px;object-fit:contain}
+ul.ticks{list-style:none;margin:.6rem 0}
+ul.ticks li{padding:.35rem 0 .35rem 1.7rem;position:relative;color:var(--soft)}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.62rem;width:.85rem;height:.85rem;border-radius:3px;background:var(--green)}
+.tbc{display:inline-block;font-size:.68rem;font-weight:800;background:var(--warn);color:#1a1a1a;border-radius:4px;padding:.05rem .4rem;vertical-align:middle;letter-spacing:.03em}
+.note{border-left:4px solid var(--green);background:#e4efe7;border-radius:0 10px 10px 0;padding:.7rem 1rem;margin:.8rem 0}
+.note.warn{border-color:var(--warn);background:#f6ecd5}
+.note p{margin:0;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.7rem;margin-top:.8rem}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.tile .k{font-size:.8rem;color:var(--soft)}
+.tile .v{font-size:1.25rem;font-weight:700;color:var(--deep)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--mid);color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:.7rem 1.2rem;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:transparent;color:var(--mid);border:2px solid var(--mid)}
+table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--deep)}
+td{color:var(--soft)}
+.check{list-style:none;margin-top:.6rem}
+.check li{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.check input{width:24px;height:24px;accent-color:var(--green);flex:none;margin-top:.1rem}
+.check label{color:var(--soft)}
+.cover{background:linear-gradient(160deg,var(--mid),var(--deep));color:var(--paper)}
+.cover h1,.cover strong{color:#fff}
+.cover p{color:var(--mint)}
+.cover .tile{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15)}
+.cover .tile .v{color:#fff}.cover .tile .k{color:var(--mint)}
+.hint{font-size:.85rem;color:var(--mint);margin-top:1rem}
+/* animations, run only on the page in view */
+.anim *{animation-play-state:paused}
+.page.on .anim *{animation-play-state:running}
+@keyframes layflat{0%,15%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
+.lay{transform-origin:60px 200px;animation:layflat 3.2s ease-in-out infinite alternate}
+@keyframes grow{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.layers{transform-origin:0 190px;animation:grow 4s steps(8) infinite}
+@keyframes nozzle{0%,100%{transform:translateX(0)}50%{transform:translateX(200px)}}
+.noz{animation:nozzle 1s ease-in-out infinite}
+@keyframes pop{0%,10%{transform:scale(0);opacity:0}25%,85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+.sq rect{transform-box:fill-box;transform-origin:center;animation:pop 4.5s ease-out infinite}
+@keyframes draw{0%,10%{stroke-dashoffset:520}60%,100%{stroke-dashoffset:0}}
+.strap{stroke-dasharray:520;animation:draw 3s ease-in-out infinite}
+@keyframes wrist{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+.hand{transform-box:view-box;transform-origin:262px 120px;animation:wrist 2.4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-30deg)}}
+.swing{transform-box:view-box;transform-origin:60px 170px;animation:swing 1.8s ease-in-out infinite}
+@keyframes shuttle{0%,100%{transform:translate(0,0)}50%{transform:translate(-90px,-40px)}}
+.shut{animation:shuttle 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.anim *{animation:none!important}}
+@media (max-width:600px){.sheet{padding:1.2rem 1.1rem 1.6rem}.bar{padding:.6rem .7rem;gap:.5rem}.arrow{width:46px;height:46px}.pdf{display:none}}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  .bar,.dots,.noprint{display:none!important}
+  .book{display:block;overflow:visible}
+  .page{display:block;padding:0;page-break-after:always;break-after:page}
+  .sheet{box-shadow:none;border-radius:0;height:auto;overflow:visible;max-width:none}
+  .cover{background:#fff;color:var(--ink)}.cover h1,.cover strong{color:var(--deep)}.cover p,.cover .tile .k{color:var(--soft)}.cover .tile .v{color:var(--deep)}
+  .anim *{animation:none!important}
+  .lay{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="print.html">&larr; Build It Yourself</a>
+  <span class="sp"></span>
+  <button class="arrow" id="prev" aria-label="Previous page">&#8249;</button>
+  <span class="count" id="count" aria-live="polite">1 / 14</span>
+  <button class="arrow" id="next" aria-label="Next page">&#8250;</button>
+  <span class="sp"></span>
+  <button class="pdf" id="pdf">Save as PDF</button>
+</header>
+<nav class="dots" id="dots" aria-label="Pages"></nav>
+
+<main class="book" id="book">
+
+<!-- 1 cover -->
+<section class="page" data-title="Cover"><div class="sheet cover">
+  <div class="kicker" style="color:var(--mint)">BUILD BOOKLET</div>
+  <h1>Make a StrikeToo</h1>
+  <p>A free, 3D-printed forearm brace that holds the racket, so students with limited or no grip can play badminton, pickleball and more.</p>
+  <div class="cols">
+    <div class="art"><img src="assets/images/striketoo-poster.jpg" alt="StrikeToo poster showing the flat brace, the optional grip ring and a racket strapped to a forearm"></div>
+    <div>
+      <div class="grid">
+        <div class="tile"><div class="k">Materials</div><div class="v">~$5</div></div>
+        <div class="tile"><div class="k">Print time</div><div class="v">1.5 to 4 h</div></div>
+        <div class="tile"><div class="k">Build and fit</div><div class="v">~20 min</div></div>
+        <div class="tile"><div class="k">Grip needed</div><div class="v">None</div></div>
+      </div>
+      <p class="hint">Swipe, use the arrows, or press the arrow keys to turn the page. Times are estimates.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 shopping -->
+<section class="page" data-title="What you need"><div class="sheet">
+  <div class="kicker">BEFORE YOU START</div>
+  <h2>What you need</h2>
+  <table>
+    <tr><th>Item</th><th>What to get</th><th>Per brace</th></tr>
+    <tr><td><strong>PLA filament</strong></td><td>Standard 1.75 mm, any brand or color</td><td>~80 to 95 g <span class="tbc">ESTIMATE</span></td></tr>
+    <tr><td><strong>Industrial Velcro</strong></td><td>Heavy-duty hook-and-loop, 1 inch wide, not sticky-back</td><td>~1 m, under $2</td></tr>
+    <tr><td><strong>Neoprene</strong></td><td>3 mm (1/8 inch) closed-cell sheet with adhesive back</td><td>~15 × 20 cm</td></tr>
+    <tr><td><strong>Rubbing alcohol</strong></td><td>To clean the plastic before the neoprene goes on</td><td>A few drops</td></tr>
+    <tr><td><strong>Tools</strong></td><td>Scissors, hobby knife, ruler, marker</td><td>Reusable</td></tr>
+    <tr><td><strong>3D printer</strong></td><td>Any FDM printer with a bed of 200 × 160 mm or bigger, plus a free slicer (Bambu Studio, PrusaSlicer or Cura)</td><td>School makerspace or library</td></tr>
+  </table>
+</div></section>
+
+<!-- 3 download -->
+<section class="page" data-title="Download"><div class="sheet">
+  <div class="kicker">STEP 1</div>
+  <h2>Download the files</h2>
+  <div class="cols">
+    <div class="art"><img src="assets/images/render-main-body.png" alt="3D render of the main body: a flexible mesh with a center channel for the racket handle"></div>
+    <div>
+      <p><strong>Main body.</strong> Everyone needs this one. It's the flexible brace with the racket channel and strap slots.</p>
+      <a class="btn" href="assets/stl/StrikeToo-main-body.stl" download>&#8595; Main body STL</a>
+      <p style="margin-top:1rem"><strong>Grip attachment.</strong> Optional, for students who can open their hand but can't squeeze. See the page near the end.</p>
+      <a class="btn ghost" href="assets/stl/StrikeToo-grip-attachment-v2.stl" download>&#8595; Grip attachment STL</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 lay flat -->
+<section class="page" data-title="Lay it flat"><div class="sheet">
+  <div class="kicker">STEP 2</div>
+  <h2>Lay it flat in your slicer</h2>
+  <div class="cols">
+    <div class="art anim">
+      <svg viewBox="0 0 320 230" role="img" aria-label="Animation: the part tips from standing on its edge to lying flat on the print bed">
+        <rect x="20" y="200" width="290" height="14" rx="4" fill="#2d5a45"/>
+        <text x="165" y="226" text-anchor="middle" font-size="11" fill="#4d5f55" font-family="Inter">print bed</text>
+        <g class="lay">
+          <rect x="60" y="186" width="220" height="14" rx="3" fill="#9fc8b1" stroke="#2d5a45" stroke-width="2"/>
+          <rect x="150" y="176" width="40" height="10" rx="2" fill="#6fa487"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p>The file opens <strong>standing on its edge</strong>. Lay it flat with the smooth mesh side down and the racket channel facing up.</p>
+      <ul class="ticks">
+        <li>Bambu Studio or PrusaSlicer: <strong>Lay on face</strong> (press F), then click the flat side.</li>
+        <li>Cura: rotate 90 degrees, then <strong>Lay flat</strong>.</li>
+        <li>Flat, it's about 190 × 151 mm and 12 mm tall.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 settings -->
+<section class="page" data-title="Settings"><div class="sheet">
+  <div class="kicker">STEP 3</div>
+  <h2>Use these settings</h2>
+  <div class="grid">
+    <div class="tile"><div class="k">Material</div><div class="v">PLA</div></div>
+    <div class="tile"><div class="k">Layer height</div><div class="v">0.2 mm</div></div>
+    <div class="tile"><div class="k">Walls</div><div class="v">3</div></div>
+    <div class="tile"><div class="k">Infill</div><div class="v">20 to 25%</div></div>
+    <div class="tile"><div class="k">Supports</div><div class="v">None <span class="tbc">CHECK</span></div></div>
+    <div class="tile"><div class="k">Bed adhesion</div><div class="v">5 mm brim</div></div>
+  </div>
+  <div class="note warn"><p><strong>If your slicer adds supports inside the strap loops,</strong> leave them on. You'll clear them out in step 5. Early versions needed them.</p></div>
+</div></section>
+
+<!-- 6 print -->
+<section class="page" data-title="Print"><div class="sheet">
+  <div class="kicker">STEP 4</div>
+  <h2>Print it</h2>
+  <div class="cols">
+    <div class="art anim">
+      <svg viewBox="0 0 320 220" role="img" aria-label="Animation: a print head moves back and forth as layers build up">
+        <rect x="20" y="190" width="280" height="14" rx="4" fill="#2d5a45"/>
+        <g class="layers"><rect x="50" y="150" width="220" height="40" fill="#9fc8b1"/>
+          <g stroke="#6fa487" stroke-width="1.5"><line x1="50" y1="155" x2="270" y2="155"/><line x1="50" y1="165" x2="270" y2="165"/><line x1="50" y1="175" x2="270" y2="175"/><line x1="50" y1="185" x2="270" y2="185"/></g></g>
+        <g class="noz"><rect x="40" y="90" width="44" height="34" rx="5" fill="#1a3a2a"/><polygon points="54,124 70,124 62,140" fill="#1a3a2a"/></g>
+        <rect x="20" y="96" width="280" height="6" rx="3" fill="#4d5f55" opacity=".35"/>
+      </svg>
+    </div>
+    <div>
+      <p>Slice and print. Your slicer shows the real time and weight.</p>
+      <ul class="ticks">
+        <li>Our estimate: <strong>1.5 to 4 hours</strong> and <strong>80 to 95 g</strong> of PLA. <span class="tbc">ESTIMATE</span></li>
+        <li>Let the bed <strong>cool fully</strong> before you take the part off, or the thin mesh can warp.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 clean + flex -->
+<section class="page" data-title="Clean up"><div class="sheet">
+  <div class="kicker">STEP 5</div>
+  <h2>Clean up and flex test</h2>
+  <div class="cols">
+    <div class="art anim">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Animation: the flat brace curls into a C shape and back">
+        <path fill="none" stroke="#9fc8b1" stroke-width="22" stroke-linecap="round" d="M40 110 Q160 110 280 110">
+          <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M40 110 Q160 110 280 110;M70 50 Q160 230 250 50;M40 110 Q160 110 280 110"/>
+        </path>
+        <path fill="none" stroke="#2d5a45" stroke-width="2" stroke-dasharray="3 7" d="M40 110 Q160 110 280 110">
+          <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M40 110 Q160 110 280 110;M70 50 Q160 230 250 50;M40 110 Q160 110 280 110"/>
+        </path>
+      </svg>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li>Peel off the brim.</li>
+        <li>Clear any strings or supports from the strap loops and racket channel with a toothpick or small screwdriver.</li>
+        <li>Gently curl it into a C. The slits should open so it bends. If one section won't bend, a slit is fused: run a hobby knife through it.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 8 neoprene -->
+<section class="page" data-title="Neoprene liner"><div class="sheet">
+  <div class="kicker">STEP 6</div>
+  <h2>Add the neoprene squares <span class="tbc">NOT YET TESTED</span></h2>
+  <div class="cols">
+    <div class="art anim">
+      <svg viewBox="0 0 320 230" role="img" aria-label="Animation: a grid of rounded neoprene squares appears on the arm side of the brace, clear of the strap slots on the edges">
+        <path d="M58 22 H262 Q272 22 272 32 L278 200 Q278 212 266 212 H54 Q42 212 42 200 L48 32 Q48 22 58 22 Z" fill="#cfe3d6" stroke="#2d5a45" stroke-width="2"/>
+        <g fill="#2d5a45"><rect x="44" y="50" width="9" height="26" rx="2"/><rect x="44" y="104" width="9" height="26" rx="2"/><rect x="44" y="158" width="9" height="26" rx="2"/><rect x="267" y="50" width="9" height="26" rx="2"/><rect x="267" y="104" width="9" height="26" rx="2"/><rect x="267" y="158" width="9" height="26" rx="2"/></g>
+        <g class="sq" fill="#1f1f1f"></g>
+      </svg>
+    </div>
+    <div>
+      <p>PLA is slippery on skin, so the arm side needs grip.</p>
+      <ul class="ticks">
+        <li>Cut <strong>1 inch (2.5 cm) squares</strong> of 3 mm adhesive neoprene. Round the corners so they don't peel. About 15 to 20.</li>
+        <li>Wipe the arm side (the side that was on the bed) with rubbing alcohol.</li>
+        <li>Stick them on in a <strong>grid with ~5 mm gaps</strong>, away from the strap slots. The gaps let it still curl and breathe.</li>
+        <li>Press each one firmly. Let the glue set as long as the package says.</li>
+      </ul>
+      <div class="note"><p><strong>Still slipping?</strong> Try one full sheet cut around the slots, or long strips that run along the arm.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9 straps -->
+<section class="page" data-title="Straps"><div class="sheet">
+  <div class="kicker">STEP 7</div>
+  <h2>Cut and thread the Velcro</h2>
+  <div class="cols">
+    <div class="art anim">
+      <svg viewBox="0 0 320 220" role="img" aria-label="Animation: a strap wraps around a cross-section of the forearm and the curved brace">
+        <ellipse cx="160" cy="115" rx="78" ry="62" fill="#f0d9c4" stroke="#c9a789" stroke-width="2"/>
+        <text x="160" y="120" text-anchor="middle" font-size="13" fill="#8a6a50" font-family="Inter">forearm</text>
+        <path d="M86 92 Q160 30 234 92" fill="none" stroke="#9fc8b1" stroke-width="12" stroke-linecap="round"/>
+        <g fill="#1f1f1f" opacity=".85"><rect x="118" y="58" width="14" height="6" rx="2"/><rect x="152" y="51" width="14" height="6" rx="2"/><rect x="186" y="58" width="14" height="6" rx="2"/></g>
+        <path class="strap" d="M80 96 Q60 175 160 185 Q260 175 240 96" fill="none" stroke="#1a3a2a" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li><strong>Arm straps:</strong> one for each pair of edge slots. Measure around the forearm at that spot and add about 8 cm (3 inches). <span class="tbc">CHECK</span></li>
+        <li><strong>Racket straps:</strong> short ones through the loops in the center channel, long enough to wrap the handle with overlap.</li>
+        <li>Use <strong>industrial-grade</strong> Velcro. Craft Velcro lets go when the student swings hard.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 10 fit -->
+<section class="page" data-title="Fit"><div class="sheet">
+  <div class="kicker">STEP 8</div>
+  <h2>Fit the brace</h2>
+  <div class="cols">
+    <div class="art anim">
+      <svg viewBox="0 0 320 200" role="img" aria-label="Animation: the brace sits on the forearm and stops before the wrist, so the hand can still bend">
+        <path d="M20 105 Q20 80 50 80 H262 V160 H50 Q20 160 20 135 Z" fill="#f0d9c4" stroke="#c9a789" stroke-width="2"/>
+        <g class="hand"><path d="M262 82 Q300 80 304 104 Q308 128 300 150 Q290 162 262 158 Z" fill="#f0d9c4" stroke="#c9a789" stroke-width="2"/></g>
+        <rect x="60" y="68" width="180" height="16" rx="5" fill="#9fc8b1" stroke="#2d5a45" stroke-width="2"/>
+        <line x1="248" y1="40" x2="248" y2="176" stroke="#d9a441" stroke-width="2" stroke-dasharray="5 5"/>
+        <text x="248" y="32" text-anchor="middle" font-size="12" fill="#8a6a1a" font-family="Inter">stop before the wrist</text>
+        <g fill="#1a3a2a"><rect x="85" y="64" width="10" height="100" rx="3" opacity=".8"/><rect x="145" y="64" width="10" height="100" rx="3" opacity=".8"/><rect x="205" y="64" width="10" height="100" rx="3" opacity=".8"/></g>
+      </svg>
+    </div>
+    <div>
+      <p>Liner against the skin, racket channel facing out. Close the arm straps snug, not tight.</p>
+      <p><strong>Check every session.</strong> Tap each one:</p>
+      <ul class="check">
+        <li><input type="checkbox" id="c1"><label for="c1"><strong>Two fingers</strong> slide under each strap</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">The <strong>wrist bends freely</strong>, not pushed back or pinched</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Nothing presses into the <strong>elbow</strong> when it bends</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">The brace <strong>doesn't twist</strong> when you gently turn it</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">After 10 minutes, <strong>check the skin</strong>. Marks should fade</label></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 11 racket -->
+<section class="page" data-title="Play"><div class="sheet">
+  <div class="kicker">STEP 9</div>
+  <h2>Strap in the racket and play</h2>
+  <div class="cols">
+    <div class="art anim">
+      <svg viewBox="0 0 320 220" role="img" aria-label="Animation: a forearm with the brace swings a racket at a shuttlecock">
+        <g class="swing">
+          <rect x="40" y="150" width="120" height="34" rx="16" fill="#f0d9c4" stroke="#c9a789" stroke-width="2"/>
+          <rect x="60" y="144" width="90" height="10" rx="3" fill="#9fc8b1" stroke="#2d5a45" stroke-width="1.5"/>
+          <line x1="80" y1="148" x2="230" y2="148" stroke="#1a3a2a" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="262" cy="148" rx="36" ry="26" fill="none" stroke="#1a3a2a" stroke-width="5"/>
+          <g stroke="#1a3a2a" stroke-width="1" opacity=".5"><line x1="240" y1="130" x2="240" y2="166"/><line x1="252" y1="124" x2="252" y2="172"/><line x1="264" y1="122" x2="264" y2="174"/><line x1="276" y1="124" x2="276" y2="172"/><line x1="288" y1="130" x2="288" y2="166"/><line x1="228" y1="148" x2="296" y2="148"/><line x1="232" y1="136" x2="294" y2="136"/><line x1="232" y1="160" x2="294" y2="160"/></g>
+        </g>
+        <g class="shut"><circle cx="270" cy="60" r="7" fill="#fff" stroke="#1a3a2a" stroke-width="2"/><path d="M276 56 L298 42 L300 62 Z" fill="#fff" stroke="#1a3a2a" stroke-width="1.5"/></g>
+      </svg>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li>Lay the handle in the center channel with the racket head past the hand.</li>
+        <li>Cinch the racket straps around the handle.</li>
+        <li>Give the head a light twist. It shouldn't turn.</li>
+        <li>Start with short rallies, and check the skin after the first session.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 12 grip -->
+<section class="page" data-title="Grip attachment"><div class="sheet">
+  <div class="kicker">OPTIONAL</div>
+  <h2>Grip attachment V2</h2>
+  <div class="cols">
+    <div class="art"><img src="assets/images/render-grip-attachment.png" alt="3D render of the grip attachment: an oval ring with finger scallops"></div>
+    <div>
+      <p>For students who can open their hand but can't squeeze. The ring holds the handle against the palm so the hand can rest on it.</p>
+      <ul class="ticks">
+        <li>Same print settings as the main body. Lay it flat.</li>
+        <li>Smooth the finger scallops so there are no sharp edges.</li>
+        <li>Attach it with the same Velcro straps. <span class="tbc">CHECK</span></li>
+      </ul>
+      <a class="btn" href="assets/stl/StrikeToo-grip-attachment-v2.stl" download>&#8595; Grip attachment STL</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- 13 troubleshooting -->
+<section class="page" data-title="Troubleshooting"><div class="sheet">
+  <div class="kicker">IF SOMETHING'S OFF</div>
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th>Problem</th><th>Try this</th></tr>
+    <tr><td><strong>Twists around the arm</strong></td><td>Tighten the arm straps a notch, or fill gaps in the neoprene grid.</td></tr>
+    <tr><td><strong>Slides up and down the arm</strong></td><td>Try a full neoprene sheet instead of squares.</td></tr>
+    <tr><td><strong>Red marks that stay</strong></td><td>Loosen the straps, add liner where it presses, shorten the session.</td></tr>
+    <tr><td><strong>Pinching at wrist or elbow</strong></td><td>Slide it so it ends before the wrist crease and below the elbow bend.</td></tr>
+    <tr><td><strong>Racket turns in the channel</strong></td><td>Use industrial Velcro and wrap the racket straps tighter.</td></tr>
+    <tr><td><strong>Mesh won't bend</strong></td><td>A slit fused while printing. Run a hobby knife through it.</td></tr>
+    <tr><td><strong>Warped after a hot car</strong></td><td>PLA softens in heat. Don't leave it in a parked car in summer.</td></tr>
+  </table>
+  <div class="note warn"><p><strong>Safety:</strong> StrikeToo is a classroom aid, not a medical device. Supervise use, check the fit every session, and ask the student's PT or OT if you're unsure it suits them.</p></div>
+</div></section>
+
+<!-- 14 back cover -->
+<section class="page" data-title="Questions"><div class="sheet cover">
+  <div class="kicker" style="color:var(--mint)">THAT'S IT</div>
+  <h1>Built one?</h1>
+  <p>We'd love to see photos and hear what you changed, especially which liner works best for your students.</p>
+  <p>Email <strong>teambearge@gmail.com</strong></p>
+  <p style="margin-top:1.5rem">StrikeToo was designed by Team BEARGE at CU Boulder (GEEN 2400, Spring 2026) with an adapted PE teacher in Colorado Springs.</p>
+  <a class="btn noprint" href="print.html" style="background:var(--green)">Back to Build It Yourself</a>
+</div></section>
+
+</main>
+
+<script>
+{
+  const book=document.getElementById('book');
+  const pages=[...book.querySelectorAll('.page')];
+  const dots=document.getElementById('dots');
+  const prev=document.getElementById('prev'), next=document.getElementById('next'), count=document.getElementById('count');
+  const n=pages.length;
+  let cur=0;
+  // neoprene grid squares, built once
+  const sq=document.querySelector('.sq');
+  if(sq){let k=0,out='';for(let r=0;r<5;r++)for(let c=0;c<6;c++){const x=66+c*33,y=34+r*34;out+=`<rect x="${x}" y="${y}" width="26" height="26" rx="6" style="animation-delay:${(k++*0.08).toFixed(2)}s"/>`;}sq.innerHTML=out;}
+  dots.innerHTML=pages.map((p,i)=>`<button aria-label="Page ${i+1}: ${p.dataset.title}"></button>`).join('');
+  const db=[...dots.children];
+  function show(i){cur=i;count.textContent=`${i+1} / ${n}`;prev.disabled=i===0;next.disabled=i===n-1;
+    db.forEach((d,j)=>d.classList.toggle('on',j===i));pages.forEach((p,j)=>p.classList.toggle('on',j===i));
+    if(location.hash!=='#p'+(i+1))history.replaceState(null,'','#p'+(i+1));}
+  function go(i){i=Math.max(0,Math.min(n-1,i));pages[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'center',block:'nearest'});show(i);}
+  prev.addEventListener('click',()=>go(cur-1));
+  next.addEventListener('click',()=>go(cur+1));
+  db.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+  document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>0.6)show(pages.indexOf(e.target));});},{root:book,threshold:[0.6]});
+  pages.forEach(p=>io.observe(p));
+  document.getElementById('pdf').addEventListener('click',()=>{try{window.print();}catch(e){}});
+  const m=/^#p(\d+)$/.exec(location.hash);
+  const start=m?Math.min(n,Math.max(1,+m[1]))-1:0;
+  requestAnimationFrame(()=>{pages[start].scrollIntoView({inline:'center',block:'nearest'});show(start);});
+}
+</script>
+</body>
+</html>
