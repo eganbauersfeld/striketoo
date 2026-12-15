@@ -11,8 +11,7 @@ Designed by Team BEARGE at CU Boulder (GEEN 2400, Spring 2026) with Sarah Brockb
 
 | File | What it is |
 | --- | --- |
-| [`assets/stl/StrikeTooClosed.STL`](assets/stl/StrikeTooClosed.STL) | The arm plate. Required. |
-| [`assets/stl/GripAttachmentV2.STL`](assets/stl/GripAttachmentV2.STL) | Grip attachment for students who can open their hand but can't squeeze. Optional. |
+| [`assets/stl/StrikeTooClosed.STL`](assets/stl/StrikeTooClosed.STL) | The arm plate. The only part you print. |
 | [`assets/docs/StrikeToo-Build-Guide.pdf`](assets/docs/StrikeToo-Build-Guide.pdf) | Printable build guide, 14 pages, letter size. |
 
 ## Print settings
